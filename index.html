@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!--Caracteres, compatibilidad entre devices, lalala...-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio</title>
+    <meta name="author" content="Alexander Noziglia"> <!--Y claro, y sí!-->
+    <meta name="description" content="Bienvenido a nuestro sitio web"> <!--Descripcción que aparece en resultados de búsqueda-->
+    <meta name="robots" content="follow index"> <!--arañas seguirán links e indexarán esto... o no..-->
+    <link rel="stylesheet" href="./css/estilo.css"> <!-- El css-->
+    <link rel="icon" href="./images/icon.jpeg" type="image/jpeg"> <!--Logo improvisado, check!-->
+</head>
+<body>
+    <header>
+        <h1 id="tittle">Cat Cooking</h1> <!--Título muy imponente y llamativo!-->
+        
+        <nav> <!--Barra de navegación! (0km)-->
+            <hr> <!--Había pensado hacerla positon fixed, pero con la página tan chiquita, se me hizo claustrofóbico(?)-->
+                <span class="nav"><a href="./index.html">Inicio</a></span> <!--usamos span porque es elemento de línea-->
+                <span class="nav"><a href="./pages/recetas.html">Recetas</a></span>
+                <span class="nav"><a href="./pages/nosotros.html">Nosotros</a></span>
+            <hr>
+        </nav> 
+    
+    </header>
+    <main>
+        <h2 id="subtittle">Bienvenidos a Cat Cooking</h2> <!--Subtítulo mucho muy importante-->
+        <div class="main">
+            <a href="./pages/recetas.html"><img class="main" src="./images/recetas.jpg" alt="Olla de plato gourmet, link a nuestra pagina de recetas"></a> <!--img dentro de un anchor, imágenes que son links. No sé si los alts esten...bien...-->
+            <a href="./pages/nosotros.html"><img class="main" src="./images/nosotros.jpg" alt="Junta directiva, link a nuestra pagina sobre nosotros"></a>
+        </div>
+    </main>
+    <hr>
+    <footer>
+        <h3 class="footer">Suscribite a nuestra newsletter</h3> <!--Porque... por qué no?-->
+        <p class="footer">Para hacer lorem ipsums, es necesario contar con financiamiento, y lamentablemente, tengo que decirselos de vuelta, NO HAY PLATA</p><!--Tal cual hermano, tal cual-->
+        <a target="_blank" href="./pages/register.html" class="footer">Registarse</a>
+    </footer>
+</body>
+</html>

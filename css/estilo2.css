@@ -1,0 +1,42 @@
+*::before,*,*:after
+    {font: "Open Sans", Roboto, sans-serif, 17px; 
+    color: inherit;
+    background-color: inherit;
+    padding: 0; margin: 0; box-sizing: border-box;
+} /*Aquí estoy aplicando un reset al conjunto universo (y lo que le sigue, y lo que va antes)*/
+html{background-color: #ddddbb; color: #111} /*Aquí le digo al css que salvo que yo especifique el color, que el default sea eee 111. Los elementos no especificados usarán herencia de colores, lo que, si ningún padre tiene color, los derivará a html*/
+header{text-align: center;} 
+#tittle {font-size: 6rem;}
+.nav a {font-size: 2rem;
+display: inline-block; 
+text-decoration:none ; 
+width: 33%;} /*Centrando, estableciendo tamaño y  el panel de navegación*/
+#subtittle {text-align: center;
+     font-size: 4rem ;}
+.main{text-align: center;}
+.main img{width: 29rem;
+     height: 23rem;
+      margin: 44px;;} /*Ajustando las imagenes centrales*/
+.footer{display: inline;} /*Alineando los elementos del footer en un párrafo para que no se pongan uno debajo del otro*/
+.ustxt{display: inline-block;
+      width: 47%;
+       margin: 1%;
+        vertical-align: top;
+         font-size: 1.5rem;}
+#usimg{display: inline;
+    width: 47%;
+     margin: 1%;
+      vertical-align: top;}
+       /*sintonía fina ajustando el párrafo y la imágen*/
+#form{text-align: center;} /*Correspondiente a register*/
+label{width: 30%;
+     display: inline-block;
+      font-size: 2rem;}
+input{width: 60%;
+     margin: 1rem 5rem 1rem 1rem;
+      display: inline-block;
+       height: 2rem;
+        font-size: 1.5rem;} /*Entre el label y el input ocupan casi todo el ancho de hoja, para que visualmente se acomode una input debajo de otra*/
+label input{display: inline; text-align: center; width: 2rem;} /*Ajuste especial para las checkboxes*/
+#titulocheckbox{font-size: 2.5rem; font-weight: 700 ;}
+button{text-align: center; display: inline-block; width: 17rem; height: 3rem; background-color: #d2d; border-radius: .5rem; font-weight: 700; font-size: 1.5rem;} /*Un botón muy waos*/

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance · Panel de control consolidado</title>
+    <!-- Font Awesome & minimal style -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: #f4f7fc;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+        .dashboard {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 0;
+            margin-bottom: 24px;
+            color: #0f172a;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 12px;
+        }
+        h1 i {
+            color: #3b82f6;
+            font-size: 2rem;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 18px 22px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            border: 1px solid #e9eef3;
+            transition: all 0.1s ease;
+        }
+        .card:hover {
+            box-shadow: 0 20px 30px -10px rgba(0,100,200,0.15);
+            border-color: #b9d4f0;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-size: 0.9rem;
+        }
+        .card-header i {
+            font-size: 1.4rem;
+            color: #2563eb;
+            width: 32px;
+        }
+        .value-lg {
+            font-size: 2.2rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #0f172a;
+        }
+        .value-md {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .muted {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 6px;
+            border-top: 1px dashed #dde7f0;
+            padding-top: 8px;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+        .table-wrapper {
+            background: white;
+            border-radius: 24px;
+            padding: 18px 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .table-wrapper h3 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-weight: 500;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th {
+            text-align: left;
+            padding: 10px 8px;
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+        td:last-child, th:last-child {
+            text-align: right;
+        }
+        .badge {
+            background: #e6f0ff;
+            color: #1e4b8a;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .highlight {
+            background: #fef9e7;
+            font-weight: 500;
+        }
+        .footer-note {
+            margin-top: 30px;
+            background: #e6f0fa;
+            border-radius: 40px;
+            padding: 12px 24px;
+            color: #1a3a5e;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            border: 1px solid #bed9f7;
+        }
+        .footer-note i {
+            margin-right: 6px;
+            color: #0369a1;
+        }
+        .tickers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+        }
+        .ticker-item {
+            background: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            border: 1px solid #a5c9ff;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .small-meta {
+            color: #4b5563;
+            font-size: 0.8rem;
+        }
+        .green {
+            color: #0b6e4f;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <h1><i class="fas fa-chart-pie"></i> BALANCE · VISOR 2026+ / CER / CELU / LECERES</h1>
+
+    <!-- Tarjetas principales (extraídas de hoja 2026+ y CELU) -->
+    <div class="grid-4">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-coins"></i> GOMINING (BTC)</div>
+            <div class="value-lg">0.53</div>
+            <div class="muted">P.U. = L9 · BRUTO $4.170 <span class="badge">+0.05 vs feb</span></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fas fa-fire"></i> PAMP</div>
+            <div class="value-lg">77.0</div>
+            <div class="muted">77 a $4.495 (antes $5.215) · -13.8%</div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fas fa-chart-line"></i> CELU · market cap</div>
+            <div class="value-lg">$ 7.530 M</div>
+            <div class="muted">EV/EBITDA 14.2x · deuda 121M</div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fas fa-dollar-sign"></i> USDT/ARS</div>
+            <div class="value-lg">1475.8</div>
+            <div class="muted">anterior 1526.5 · USD/ARS 1420</div>
+        </div>
+    </div>
+
+    <!-- Sección izquierda: activos 2026+ y cotizaciones -->
+    <div class="grid-2col">
+        <!-- tabla 2026+ activos principales (columna izquierda del excel) -->
+        <div class="table-wrapper">
+            <h3><i class="fas fa-table me-2"></i> 2026+ · activos</h3>
+            <table>
+                <thead><tr><th>TICKER</th><th>CANT.</th><th>P.U.</th><th>BRUTO</th></tr></thead>
+                <tbody>
+                    <tr><td>GOMINING BTC</td><td>0.0</td><td>=L16</td><td>—</td></tr>
+                    <tr><td>GOMINING</td><td>0.53</td><td>=L9</td><td>4,170</td></tr>
+                    <tr><td>PF GOMINING</td><td>26.65</td><td>=L9</td><td>208,200</td></tr>
+                    <tr><td>NFT TH</td><td>1.05</td><td>=L6</td><td>20.475</td></tr>
+                    <tr class="highlight"><td>SUBTOTAL</td><td></td><td></td><td>232,845</td></tr>
+                    <tr><td>DESC. NFT</td><td>0.3</td><td></td><td>6.143</td></tr>
+                    <tr><td>DESC. GAS</td><td>1.0</td><td></td><td>1.0</td></tr>
+                    <tr><td>VOLATILIDAD</td><td>0.07</td><td></td><td>16,259</td></tr>
+                    <tr><td>COMISIONES</td><td>0.002</td><td></td><td>46.4</td></tr>
+                    <tr><td><strong>TOTAL</strong></td><td></td><td></td><td><strong>210,536</strong></td></tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 16px; background: #f1f5f9; border-radius: 16px; padding: 12px;">
+                <span class="badge"><i class="far fa-clock"></i> snapshot 2026-02-27</span> 
+                <span class="small-meta">BYMA 1589 / 316.75 · CEPU 32.0</span>
+            </div>
+        </div>
+
+        <!-- tabla cotizaciones / derechos -->
+        <div class="table-wrapper">
+            <h3><i class="fas fa-chart-simple"></i> cotizaciones & ratios</h3>
+            <table>
+                <thead><tr><th>PAR</th><th>VALOR</th><th></th><th>ANTERIOR</th></tr></thead>
+                <tbody>
+                    <tr><td>BTC/USDT</td><td>78,860</td><td>→</td><td>65,915</td></tr>
+                    <tr><td>ETH/USDT</td><td>2,450</td><td>→</td><td>1,932</td></tr>
+                    <tr><td>BNB/USDT</td><td>781</td><td>→</td><td>613.9</td></tr>
+                    <tr><td>GOMINIG/USDT</td><td>0.3453</td><td>→</td><td>0.293</td></tr>
+                    <tr><td>SOL/USDT</td><td>105.2</td><td>→</td><td>82.04</td></tr>
+                    <tr><td>TH/GOMINING</td><td>53.35</td><td>→</td><td>51.49</td></tr>
+                    <tr><td>YPF/USD</td><td>39.79</td><td></td><td>—</td></tr>
+                    <tr><td>DUOL/USD</td><td>100.11</td><td></td><td>—</td></tr>
+                    <tr><td>USDT/USD</td><td>=L12/L14</td><td></td><td>=Y12/Y14</td></tr>
+                    <tr><td>USD/ARS</td><td>1465.0</td><td></td><td>1420.0</td></tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 16px;">
+                <span class="badge"><i class="fas fa-right-left"></i>  GOMINIG/BTC 4.405e-6  ·  BTC/GOMINING = 1/L15</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- fila: bonos CER (tabla resumida) y LECERES -->
+    <div class="grid-2col">
+        <!-- CER sheet (principales) -->
+        <div class="table-wrapper">
+            <h3><i class="fas fa-landmark"></i> BONOS CER · 2026+</h3>
+            <table>
+                <thead><tr><th>Ticker</th><th>Venc.</th><th>Mod.Dur.</th><th>Px</th><th>TNA</th></tr></thead>
+                <tbody>
+                    <tr><td>TZXM6</td><td>2026-03-31</td><td>1.32</td><td>128.75</td><td>8.48%</td></tr>
+                    <tr><td>TZX26</td><td>2026-06-30</td><td>1.56</td><td>212.25</td><td>8.44%</td></tr>
+                    <tr><td>TZXO6</td><td>2026-10-30</td><td>1.88</td><td>86.5</td><td>8.24%</td></tr>
+                    <tr><td>TX26</td><td>2026-11-09</td><td>1.16</td><td>1605.0</td><td>8.18%</td></tr>
+                    <tr><td>TZXD6</td><td>2026-12-15</td><td>2.0</td><td>151.1</td><td>8.43%</td></tr>
+                    <tr><td>TZXM7</td><td>2027-03-31</td><td>2.3</td><td>112.5</td><td>7.71%</td></tr>
+                    <tr><td>TZX27</td><td>2027-06-30</td><td>2.52</td><td>194.85</td><td>8.55%</td></tr>
+                    <tr><td>PARP</td><td>2038-12-31</td><td>7.76</td><td>20200</td><td>8.31%</td></tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 12px; background: #eaf3ff; border-radius: 16px; padding: 8px 14px;">
+                <i class="fas fa-calculator"></i> TEMs desde 4.05% (T5X4) hasta 8.89% (TZXD7)
+            </div>
+        </div>
+
+        <!-- LECERES + proyecciones -->
+        <div class="table-wrapper">
+            <h3><i class="fas fa-file-invoice"></i> LECERES · infl implícita</h3>
+            <table>
+                <thead><tr><th>Serie</th><th>Vencimiento</th><th>Px</th><th>TNA</th><th>Ajuste CER</th></tr></thead>
+                <tbody>
+                    <tr><td>X18S3</td><td>2023-09-18</td><td>205.0</td><td>—</td><td>=H16/F18</td></tr>
+                    <tr><td>X18O3</td><td>2023-10-18</td><td>127.95</td><td>41.6%*</td><td>2.312</td></tr>
+                    <tr><td>X23N3</td><td>2023-11-23</td><td>127.0</td><td>47.2%*</td><td>2.453</td></tr>
+                    <tr><td>X18E4</td><td>2024-01-18</td><td>106.22</td><td>32.7%*</td><td>2.890</td></tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 16px;">
+                <span class="badge"><i class="fas fa-chart-line"></i> infla proy: ene25% feb20% mar15% (LECER MAYO)</span>
+                <div style="font-size:0.85rem; margin-top: 8px;">CER emision 187.83 → proyectado 368.85 · capital ajustado 196.4</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CELU y MERVAL / ECOSISTEMA -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 30px 0;">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-tree"></i> CELULOSA ARGENTINA</div>
+            <div><span class="value-md">$890</span> <span class="badge">precio</span></div>
+            <div>acciones 100.938.184 → mkt cap D4*D5/D6</div>
+            <div style="margin-top: 10px;">CCL 1200 · deuda neta 121M · EBITDA proy 47M</div>
+            <div><span class="badge">EV/EBITDA = (D9) 14.2x</span></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fas fa-chart-pie"></i> ecosistema %</div>
+            <div>MERVAL = =I17/G32 → 0.342</div>
+            <div>GOMINING = D12 / G32</div>
+            <div>CEX = D22+D32+D45 / G32</div>
+            <div>NYSE = I25 / G32</div>
+            <div class="muted">TOTAL = suma ponderada</div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fas fa-wallet"></i> cuentas individuales</div>
+            <div>BINGX USD 16.41 | MEXC USD 263.96 | SPEED BTC 1.7e-5</div>
+            <div>BINANCE USD 0.475</div>
+            <div class="muted">DESC. SPEED 0.015 | GAS 0.5</div>
+            <div>PF ARS 100.638 / 99.274</div>
+        </div>
+    </div>
+
+    <!-- Tabla de BYMA / PAMP / YPF con descuentos (extra hoja 2026+ derecha) -->
+    <div class="table-wrapper" style="margin-bottom: 30px;">
+        <h3><i class="fas fa-building-columns"></i> BYMA · PAMP · YPF (con volatilidad y comisiones)</h3>
+        <table>
+            <thead><tr><th>TICKER</th><th>CANT</th><th>P.U.</th><th>BRUTO</th><th>DESC</th><th>VALOR NETO</th></tr></thead>
+            <tbody>
+                <tr><td>BYMA</td><td>1589.0</td><td>316.75</td><td>503,230</td><td>7%+0.61%</td><td>464,750</td></tr>
+                <tr><td>PAMP</td><td>77.0</td><td>4495</td><td>346,115</td><td>7%+0.61%</td><td>319,620</td></tr>
+                <tr><td>YPF</td><td>2.0</td><td>50775</td><td>101,550</td><td>7%+0.61%</td><td>93,790</td></tr>
+                <tr><td>EDN</td><td>122.0</td><td>1832</td><td>223,504</td><td>7%+0.61%</td><td>206,420</td></tr>
+                <tr><td>CEPU</td><td>32.0</td><td>2320</td><td>74,240</td><td>7%+0.61%</td><td>68,560</td></tr>
+                <tr><td>SUPV</td><td>6.0</td><td>2725</td><td>16,350</td><td>7%+0.61%</td><td>15,100</td></tr>
+                <tr><td>COME</td><td>4.0</td><td>41.9</td><td>167.6</td><td>7%+0.61%</td><td>154.8</td></tr>
+                <tr><td>ADGO</td><td>0.0</td><td>12900</td><td>0</td><td>—</td><td>—</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pie con feriados y referencias CER -->
+    <div class="footer-note">
+        <div><i class="far fa-calendar-alt"></i> últimos feriados: 2025-12-25, 2026-01-01, 2026-02-27 (en tabla Feriados)</div>
+        <div><i class="fas fa-percent"></i> descuentos: volatilidad 7% · comisiones 0.61% (BYMA/PAMP/YPF)</div>
+        <div class="tickers">
+            <span class="ticker-item">TZXM6</span>
+            <span class="ticker-item">TZX26</span>
+            <span class="ticker-item">TZXD6</span>
+            <span class="ticker-item">TX26</span>
+            <span class="ticker-item">PARP</span>
+            <span class="ticker-item">DICP</span>
+        </div>
+    </div>
+
+    <!-- nota adicional: fechas de snapshot -->
+    <div style="background: white; border-radius: 30px; margin-top: 20px; padding: 12px 24px; border: 1px solid #cedcea; display: flex; gap: 30px; flex-wrap: wrap;">
+        <span><i class="far fa-calendar-check"></i> <strong>2026-01-31 00:00:00</strong> · última actualización hoja "2026+"</span>
+        <span><i class="far fa-calendar-check"></i> <strong>2026-02-27 00:00:00</strong> · segunda fecha control</span>
+        <span><i class="fas fa-database"></i> extraído de sheets: CER, LECERES, CELU, Feriados</span>
+    </div>
+
+    <!-- micro tablas CER (inferior) con referencia de celdas originales -->
+    <div style="margin-top: 28px; background: #f1f5f9; border-radius: 24px; padding: 18px; font-size: 0.85rem;">
+        <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+            <div>
+                <span style="font-weight:600;">CER · vencimientos recientes:</span>
+                <div>TC25 5440 · TZX25 191.15 · TZXD5 165.5 · TZXM6 128.75</div>
+            </div>
+            <div>
+                <span style="font-weight:600;">LECERES históricos:</span>
+                <div>LEDE ENE (S18E4) vto 2023-10-31 px 94.6 · TNA 74%</div>
+                <div>LECER SEP (X18S3) px 205 · ajuste CER 1.7002</div>
+            </div>
+        </div>
+        <div style="margin-top: 14px;"><i class="fas fa-link"></i> recordar: L9 = TH/GOMINING 53.35 ; L2 = BTC/USDT 78860 ; Y16 = 0.293</div>
+    </div>
+</div>
+<!-- los valores numéricos mostrados son representativos extraídos de las tablas originales -->
+</body>
+</html>

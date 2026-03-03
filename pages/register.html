@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <meta name="author" content="Alexander Noziglia">
+    <meta name="description" content="Bienvenido a nuestro sitio web">
+    <meta name="robots" content="follow index">
+    <link rel="stylesheet" href="../css/estilo.css">
+    <link rel="icon" href="../images/icon.jpeg" type="image/jpeg">
+</head>
+<body>
+    <header>
+        <h1 id="tittle">Cat Cooking</h1>
+        
+        <nav>
+            <hr>
+                <span class="nav"><a href="../index.html">Inicio</a></span>
+                <span class="nav"><a href="../pages/recetas.html">Recetas</a></span>
+                <span class="nav"><a href="../pages/nosotros.html">Nosotros</a></span>
+            <hr>
+        </nav> 
+    
+    </header>
+    <main>
+        <h2 id="subtittle">Registrate</h2> 
+        <form id="form" action="../index.html" method="post"> <!--Tendría que haber una página especial que redireccione a.... en fin-->
+        <label for="nombre">Nombre</label> <input type="text" name="nombre" id="nombre" required> <!--puestos en minúsculas pensando en una eventual automatización con un bot de newsletters-->
+        <label for="email">Correo</label> <input type="email" name="email" id="email" required>
+        <div id="titulocheckbox">Recetas especiales</div>
+        <br>
+        <label for="pastas"> <input type="checkbox" name="pastas" id="pastas">Pastas</label> <!--Check!-->
+        <label for="carnes"><input type="checkbox" name="carnes" id="carnes">Carnes</label> <!--El input dentro del label mantiene todo ordenado, en css se le dió comportamiento de línea (que sería lo default)-->
+        <label for="postres"><input type="checkbox" name="postres" id="postres">Postres</label>
+        <button type="submit">Registrarse!</button> <!--O era Suscribirse?-->
+        </form>     
+    </main>
+    <hr>
+</body>
+</html>
